@@ -8,6 +8,34 @@ license: Complete terms in LICENSE.txt
 
 A toolkit for creating animated GIFs optimized for Slack. Provides validators for Slack's constraints, composable animation primitives, and optional helper utilities. **Apply these tools however needed to achieve the creative vision.**
 
+## Docker Container Setup
+
+**IMPORTANT: When using this skill, always run Python code inside the Docker container to ensure all dependencies are available.**
+
+The skill includes a Dockerfile that contains all required dependencies (Pillow, imageio, numpy, etc.). Before running any Python scripts:
+
+1. **Check if the Docker image exists:**
+   ```bash
+   docker images slack-gif-creator
+   ```
+
+2. **If the image doesn't exist, build it:**
+   ```bash
+   docker build -t slack-gif-creator /path/to/slack-gif-creator
+   ```
+
+3. **Run Python code directly inside the container:**
+   ```bash
+   docker run --rm -v $(pwd):/workspace/output slack-gif-creator python -c "your python code here"
+   ```
+
+The container has:
+- All Python dependencies pre-installed
+- The `core/` and `templates/` modules available at `/workspace/slack-gif-creator/`
+- An `/workspace/output/` directory for generated GIFs (mount your local directory here)
+
+**Always use the Docker container when executing Python code for this skill. Do not attempt to run scripts directly on the host system.**
+
 ## Slack's Requirements
 
 Slack has specific requirements for GIFs based on their use:
